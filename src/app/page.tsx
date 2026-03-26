@@ -7,7 +7,8 @@ import {
   Dumbbell,
   TrendingUp,
   LucideProps,
-  ShieldAlert
+  ShieldAlert,
+  User
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from '@/store/useStore';
@@ -18,10 +19,11 @@ import AICoach from '@/components/tabs/AICoach';
 import DietPlan from '@/components/tabs/DietPlan';
 import WorkoutPlan from '@/components/tabs/WorkoutPlan';
 import Analytics from '@/components/tabs/Analytics';
+import ProfileTab from '@/components/tabs/ProfileTab';
 
 export default function Home() {
   const { 
-    user, signOut, isHydrated, profile
+    user, isHydrated, profile, updateProfile
   } = useStore();
 
   const [activeTab, setActiveTab] = useState('coach');
@@ -58,6 +60,14 @@ export default function Home() {
             {activeTab === 'diet' && <DietPlan />}
             {activeTab === 'workout' && <WorkoutPlan workouts={[]} />}
             {activeTab === 'analytics' && <Analytics cardioData={[]} adherenceData={[]} />}
+            {activeTab === 'profile' && (
+              <ProfileTab 
+                profile={profile} 
+                userName={user.displayName || 'Usuário'} 
+                userPhoto={user.photoURL || ''} 
+                onUpdateProfile={(field, value) => updateProfile({ [field]: value })}
+              />
+            )}
             {activeTab === 'admin' && profile?.role === 'admin' && <AdminDashboard />}
           </motion.div>
         </AnimatePresence>
@@ -69,6 +79,7 @@ export default function Home() {
           { id: 'diet', label: 'Dieta', icon: <Utensils size={24} /> },
           { id: 'workout', label: 'Treino', icon: <Dumbbell size={24} /> },
           { id: 'analytics', label: 'Progresso', icon: <TrendingUp size={24} /> },
+          { id: 'profile', label: 'Perfil', icon: <User size={24} /> },
           ...(profile?.role === 'admin' ? [{ id: 'admin', label: 'Admin', icon: <ShieldAlert size={24} /> }] : []),
         ].map((tab) => (
           <div
@@ -110,19 +121,8 @@ export default function Home() {
             </span>
           </div>
         ))}
-        {user && (
-          <div
-            className="tab-item"
-            onClick={signOut}
-            style={{ color: 'var(--apple-red)', opacity: 0.8 }}
-          >
-            <div style={{ marginBottom: '4px' }}>
-              <TrendingUp size={24} style={{ transform: 'rotate(180deg)' }} />
-            </div>
-            <span style={{ fontSize: '10px', fontWeight: 700 }}>Sair</span>
-          </div>
-        )}
       </div>
     </div>
   );
 }
+

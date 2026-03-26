@@ -9,6 +9,12 @@ export interface UserProfile {
   goal: 'lose_fat' | 'gain_muscle' | 'recomposition';
   role?: 'admin' | 'user';
   status?: 'active' | 'disabled';
+  targetCalories?: number;
+  targetProtein?: number;
+  targetCarbs?: number;
+  targetFat?: number;
+  naf?: number;
+  nivelAtividade?: string;
 }
 
 export interface Food {
@@ -27,6 +33,22 @@ export interface Meal {
   id: string;
   name: string;
   foods: Food[];
+  dayIndex?: number;
+}
+
+export interface WorkoutLog {
+  [date: string]: {
+    completed: boolean;
+    exercises: string[];
+  };
+}
+
+export interface CardioSession {
+  id: string;
+  date: string;
+  duration: number;
+  type: string;
+  kcal?: number;
 }
 
 export interface Exercise {
