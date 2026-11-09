@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mascote detetive — cena de exemplo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+  body { margin: 0; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #B8B4A8; font-family: 'Press Start 2P', ui-monospace, monospace; }
+  .chao { position: absolute; left: 0; right: 0; bottom: 0; height: 180px; background: #8F8C83; }
+  .titulo { position: absolute; top: 180px; left: 80px; right: 80px; margin: 0; text-align: center; font-size: 56px; line-height: 1.4; color: #1E1C22; }
+  .balao { position: absolute; top: 420px; left: 120px; right: 120px; margin: 0; padding: 32px; background: #F4EEE6; border: 8px solid #0D0B0E; font-size: 34px; line-height: 1.5; color: #1E1C22; text-align: center; }
+  #mascote { left: 144px; top: 556px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="8">
+
+  <div class="chao clip" data-start="0" data-duration="8" data-track-index="0"></div>
+
+  <h1 id="titulo" class="titulo clip" data-start="0" data-duration="8" data-track-index="1">[TÍTULO DO VÍDEO]</h1>
+
+  <p id="balao" class="balao clip" data-start="3" data-duration="2.6" data-track-index="2">[FALA DO MASCOTE]</p>
+
+  <div id="mascote" class="clip" data-start="0" data-duration="8" data-track-index="3">
+    <div class="m-corpo"></div>
+    <div class="m-rosto">
+      <div class="m-sobrancelhas"></div>
+      <div class="m-olhos"></div>
+      <div class="m-boca"></div>
+    </div>
+  </div>
+
+  <!-- Quando houver narração:
+  <audio id="narracao" data-start="3" data-duration="2.4" data-track-index="4" data-volume="1" src="assets/audio/fala1.wav"></audio>
+  -->
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="assets/sprites/rig.js"></script>
+<script src="assets/falas/exemplo.js"></script>
+<script src="assets/mascote.js"></script>
+<script>
+  const DURACAO = 8;
+  const tl = gsap.timeline({ paused: true });
+  const mascote = Mascote.montar(document.getElementById('mascote'), 18);
+
+  // Entrada
+  tl.from('#mascote', { y: 120, opacity: 0, duration: 0.6, ease: 'power2.out' }, 0);
+  tl.from('#titulo', { y: -40, opacity: 0, duration: 0.5, ease: 'power2.out' }, 0.3);
+  tl.from('#balao', { scale: 0.8, opacity: 0, duration: 0.25, ease: 'back.out(2)' }, 3);
+
+  // Personagem: pose, expressões e fala
+  Mascote.animar(tl, mascote, {
+    inicio: 0,
+    duracao: DURACAO,
+    poses: [{ t: 0, nome: 'parado' }],
+    expressoes: [
+      { t: 0, nome: 'neutro' },
+      { t: 1.6, nome: 'pensativo' },
+      { t: 3.0, nome: 'neutro' },
+      { t: 5.6, nome: 'surpreso' },
+      { t: 6.3, nome: 'confiante' },
+    ],
+    falas: { inicio: 3.0, cues: window.FALAS.exemplo },
+  });
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines['main'] = tl;
+</script>
+</body>
+</html>

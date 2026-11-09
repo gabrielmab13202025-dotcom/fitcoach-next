@@ -10,6 +10,8 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  // Kit de vídeo do mascote (HyperFrames/GSAP, scripts de navegador): fora do app.
+  { ignores: ["mascote-detetive/**"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     rules: {
