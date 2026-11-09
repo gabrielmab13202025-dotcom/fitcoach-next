@@ -29,6 +29,13 @@
     return v;
   }
 
+  // Instante em que a marcação vigente começou (0 se nenhuma ainda).
+  function inicioVigente(lista, t) {
+    let ini = 0;
+    for (const m of lista || []) if (m.t <= t + 1e-6) ini = m.t;
+    return ini;
+  }
+
   // Piscadas determinísticas: lista explícita ou automáticas a cada ~3,4 s.
   function piscando(t, o, dur) {
     if (o.piscar === false) return false;
@@ -101,7 +108,9 @@
       const nomePose = vigente(o.poses, t, 'parado');
       const pose = R.poses[nomePose];
       if (!pose) throw new Error('pose inexistente: ' + nomePose);
-      const q = pose.ciclo[Math.floor(t * fpsCorpo + 1e-6) % pose.ciclo.length];
+      // o ciclo recomeça do quadro 0 sempre que a pose entra
+      const tPose = t - inicioVigente(o.poses, t);
+      const q = pose.ciclo[Math.floor(tPose * fpsCorpo + 1e-6) % pose.ciclo.length];
       const [dx, dy] = pose.deslocamento_rosto[q];
 
       const expr = R.expressoes[vigente(o.expressoes, t, 'neutro')];

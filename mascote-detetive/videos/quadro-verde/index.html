@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mascote detetive — teste do quadro verde</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<!--
+  Roteiro (12,5 s, sem áudio: a boca usa a fala de demonstração)
+  0,0–0,3   quadro verde com o título "PASSO A PASSO" em giz
+  0,3–3,0   detetive entra andando pela direita
+  3,0–3,6   parado, confiante
+  3,6–10,6  explicando (mão aberta → aponta → ergue), falando
+            giz: "1. OBSERVE" 4,3 s · "2. ANOTE" 7,3 s · "3. CONCLUA" 9,7 s
+  10,6–12,5 parado, termina a fala e fica confiante; círculo de giz em "CONCLUA"
+-->
+<style>
+  body { margin: 0; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #B8B4A8; font-family: 'Press Start 2P', ui-monospace, monospace; }
+  .chao { position: absolute; left: 0; right: 0; bottom: 0; height: 240px; background: #8F8C83; border-top: 12px solid #6F6C64; }
+  .titulo { position: absolute; top: 130px; left: 60px; right: 60px; margin: 0; text-align: center; font-size: 52px; line-height: 1.4; color: #1E1C22; }
+
+  /* Quadro verde: moldura de madeira (cores da bengala) e bandeja de giz */
+  .quadro { position: absolute; left: 36px; top: 360px; width: 476px; height: 1120px; box-sizing: border-box;
+            background: #2F5D44; border: 24px solid #8B5A2B; box-shadow: inset 0 0 0 12px #5C3A1C, 0 0 0 12px #0D0B0E; }
+  .bandeja { position: absolute; left: 12px; top: 1480px; width: 524px; height: 24px; background: #5C3A1C; border: 12px solid #0D0B0E; border-top: 0; }
+  .giz-bastao { position: absolute; top: 1468px; width: 48px; height: 12px; background: #F4EEE6; }
+  .giz { position: absolute; left: 84px; margin: 0; color: #F4EEE6; font-size: 36px; line-height: 1.4; white-space: nowrap; }
+  .giz.cabeca { top: 440px; font-size: 28px; }
+  .sublinhado { position: absolute; left: 84px; top: 500px; width: 364px; height: 8px; background: #F4EEE6; }
+  #l1 { top: 700px; }  #l2 { top: 940px; }  #l3 { top: 1180px; }
+  /* círculo de giz em pixels: 4 barras em volta de "CONCLUA" */
+  .circulo { position: absolute; left: 172px; top: 1150px; width: 300px; height: 112px; box-sizing: border-box; border: 8px solid #F4EEE6; }
+
+  #mascote { left: 540px; top: 888px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="12.5">
+
+  <div class="chao clip" data-start="0" data-duration="12.5" data-track-index="0"></div>
+
+  <h1 id="titulo" class="titulo clip" data-start="0" data-duration="12.5" data-track-index="1">AULA DO<br>DETETIVE</h1>
+
+  <div id="quadro" class="clip" data-start="0" data-duration="12.5" data-track-index="2">
+    <div class="quadro"></div>
+    <div class="bandeja"></div>
+    <div class="giz-bastao" style="left: 96px"></div>
+    <div class="giz-bastao" style="left: 180px; width: 32px"></div>
+    <p id="cabeca" class="giz cabeca">PASSO A PASSO</p>
+    <div id="sublinhado" class="sublinhado"></div>
+    <p id="l1" class="giz">1. OBSERVE</p>
+    <p id="l2" class="giz">2. ANOTE</p>
+    <p id="l3" class="giz">3. CONCLUA</p>
+    <div id="circulo" class="circulo"></div>
+  </div>
+
+  <div id="mascote" class="clip" data-start="0" data-duration="12.5" data-track-index="3">
+    <div class="m-corpo"></div>
+    <div class="m-rosto">
+      <div class="m-sobrancelhas"></div>
+      <div class="m-olhos"></div>
+      <div class="m-boca"></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/sprites/rig.js"></script>
+<script src="../../assets/falas/exemplo.js"></script>
+<script src="../../assets/mascote.js"></script>
+<script>
+  // A cena fica em videos/quadro-verde/: as sprites estão duas pastas acima.
+  window.MASCOTE_RIG.base = '../../assets/sprites/';
+
+  const DURACAO = 12.5, ESCALA = 12;
+  const tl = gsap.timeline({ paused: true });
+  const el = document.getElementById('mascote');
+  const mascote = Mascote.montar(el, ESCALA);
+
+  // Escrita em giz: revela da esquerda para a direita em degraus (um por letra).
+  function escrever(sel, t, letras) {
+    tl.fromTo(sel, { clipPath: 'inset(0 100% 0 0)' },
+      { clipPath: 'inset(0 0% 0 0)', duration: letras * 0.06, ease: 'steps(' + letras + ')' }, t);
+  }
+  tl.set(['#l1', '#l2', '#l3', '#circulo', '#sublinhado'], { clipPath: 'inset(0 100% 0 0)' }, 0);
+  escrever('#cabeca', 0, 13);
+  escrever('#sublinhado', 0.8, 6);
+  escrever('#l1', 4.3, 10);
+  escrever('#l2', 7.3, 8);
+  escrever('#l3', 9.7, 10);
+  escrever('#circulo', 11.0, 8);
+
+  // Entrada andando: anda em pixels inteiros do sprite, um passo a cada quadro de corpo (12 fps).
+  const ENTRA = 0.3, CHEGA = 3.0, DIST = 45;            // 45 px de sprite = 540 px de tela
+  const passos = Math.round((CHEGA - ENTRA) * 12);
+  for (let k = 0; k <= passos; k++) {
+    tl.set(el, { x: Math.round(DIST * (1 - k / passos)) * ESCALA }, ENTRA + k / 12);
+  }
+  tl.set(el, { x: DIST * ESCALA }, 0);
+
+  // Fala de demonstração (sem áudio) repetida em três trechos.
+  const fala = window.FALAS.exemplo;
+  Mascote.animar(tl, mascote, {
+    inicio: 0,
+    duracao: DURACAO,
+    poses: [
+      { t: 0, nome: 'andando' },
+      { t: CHEGA, nome: 'parado' },
+      { t: 3.6, nome: 'explicando' },
+      { t: 10.6, nome: 'parado' },
+    ],
+    expressoes: [
+      { t: 0, nome: 'neutro' },
+      { t: 2.6, nome: 'confiante' },
+      { t: 3.6, nome: 'neutro' },
+      { t: 6.6, nome: 'desconfiado' },
+      { t: 9.4, nome: 'neutro' },
+      { t: 11.8, nome: 'confiante' },
+    ],
+    falas: [
+      { inicio: 3.7, cues: fala },
+      { inicio: 6.7, cues: fala },
+      { inicio: 9.4, cues: fala },
+    ],
+  });
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines['main'] = tl;
+</script>
+</body>
+</html>

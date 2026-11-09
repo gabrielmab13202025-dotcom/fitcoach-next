@@ -27,7 +27,14 @@ Descreva o roteiro com tempos, expressões e falas. Exemplo:
 O arquivo CLAUDE.md já passa ao Claude as regras de estilo e de animação.
 
 ## Partes do rig
-- Poses: `parado` (apoiado na bengala, com respiração).
+- Poses: `parado` (apoiado na bengala, com respiração), `andando` (caminhada de frente,
+  4 quadros, para entrar na cena pelo lado) e `explicando` (gesticula com o braço livre:
+  mão aberta, apontando, erguido). O ciclo de cada pose começa quando ela entra.
+
+## Vídeos prontos
+- `videos/quadro-verde/`: teste de 12,5 s, o detetive entra andando e explica um
+  quadro verde. Renderizar: `npx hyperframes render -c videos/quadro-verde/index.html`.
+- O GSAP fica em `assets/vendor/gsap.min.js` para renderizar sem depender de CDN.
 - Expressões: neutro, pensativo, desconfiado, surpreso, confiante, irritado.
 - Bocas de fala: fechada, leve, aberta, larga, o, u, f.
 - Olhos: aberto, lado, semicerrado, arregalado, fechado (piscada automática).

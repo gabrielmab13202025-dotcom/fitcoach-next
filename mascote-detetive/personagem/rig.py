@@ -72,13 +72,25 @@ def contorno(g):
 
 # ---------------------------------------------------------------- corpo (pose "parado")
 def body(g):
-    # legs
-    R(g,14,53,18,60,'P'); R(g,21,53,25,60,'P')
-    R(g,18,53,18,60,'p'); R(g,21,53,21,60,'p')
-    for y in range(54,61,2): P(g,15,y,'p'); P(g,24,y,'p')
-    R(g,12,61,18,63,'O'); R(g,21,61,27,63,'O')
-    R(g,13,61,15,61,'Q'); R(g,24,61,26,61,'Q')
-    R(g,12,63,18,63,'o'); R(g,21,63,27,63,'o')
+    pernas(g); tronco(g); braco_esq_pendurado(g); braco_dir_bengala(g)
+
+def perna(g, lado, ergue=0):
+    """Uma perna com sapato. lado 'esq' (x 14-18) ou 'dir' (x 21-25).
+    ergue = px que o pé sobe (passo): a perna encurta por cima do sapato."""
+    a, b, risca, sola = (14, 18, 15, 12) if lado == 'esq' else (21, 25, 24, 21)
+    vinco = 18 if lado == 'esq' else 21
+    R(g,a,53,b,60-ergue,'P'); R(g,vinco,53,vinco,60-ergue,'p')
+    for y in range(54,61-ergue,2): P(g,risca,y,'p')
+    y0 = 61 - ergue
+    R(g,sola,y0,sola+6,y0+2,'O')
+    Q0 = 13 if lado == 'esq' else 24
+    R(g,Q0,y0,Q0+2,y0,'Q')
+    R(g,sola,y0+2,sola+6,y0+2,'o')
+
+def pernas(g, ergue_esq=0, ergue_dir=0):
+    perna(g, 'esq', ergue_esq); perna(g, 'dir', ergue_dir)
+
+def tronco(g):
     # coat body (velvet: smooth, sheen on left, shadow on right)
     for y in range(37,53):
         x0,x1=(12,27) if y<47 else (11,28)
@@ -108,23 +120,30 @@ def body(g):
     R(g,19,33,20,36,'c'); P(g,17,34,'G'); P(g,22,34,'G')
     R(g,19,28,20,32,'S'); R(g,18,29,18,31,'s'); R(g,21,29,21,31,'s'); R(g,19,28,20,28,'s')
     R(g,17,26,17,36,'k'); R(g,22,26,22,36,'c')
-    # left arm hanging
-    R(g,9,37,11,44,'C'); R(g,9,37,9,44,'k'); R(g,11,37,11,44,'c'); P(g,10,41,'c')
-    R(g,9,45,11,45,'Y')
-    R(g,9,46,11,47,'D'); P(g,12,46,'D'); R(g,9,48,11,48,'d'); R(g,10,49,11,49,'d'); P(g,9,46,'e')
+
+def braco_esq_pendurado(g, dy=0):
+    # left arm hanging (dy: balanço ao andar, a mão sobe/desce)
+    R(g,9,37,11,44+dy,'C'); R(g,9,37,9,44+dy,'k'); R(g,11,37,11,44+dy,'c'); P(g,10,41,'c')
+    R(g,9,45+dy,11,45+dy,'Y')
+    R(g,9,46+dy,11,47+dy,'D'); P(g,12,46+dy,'D'); R(g,9,48+dy,11,48+dy,'d'); R(g,10,49+dy,11,49+dy,'d'); P(g,9,46+dy,'e')
+
+def braco_dir_bengala(g, ergue=0):
+    """Braço direito na bengala. ergue = px que bengala e mão sobem (ao andar)."""
     # right arm resting on cane
     R(g,28,37,30,39,'C'); R(g,29,40,31,41,'C')
     for y in range(37,40): P(g,28,y,'c'); P(g,29,y,'k')
     P(g,29,40,'k'); P(g,31,40,'c'); P(g,31,41,'c'); P(g,30,39,'c')
-    R(g,29,42,31,42,'Y'); P(g,31,42,'y')
+    e = ergue
+    if e: R(g,29,42-e,31,41,'C')  # punho sobe: manga cobre o espaço
+    R(g,29,42-e,31,42-e,'Y'); P(g,31,42-e,'y')
     # cane crook + shaft
-    for (x,y,c) in [(32,41,'V'),(32,42,'V'),(33,40,'u'),(34,40,'V'),(35,41,'V'),(35,42,'v')]: P(g,x,y,c)
-    R(g,32,46,32,61,'V'); R(g,33,46,33,61,'v')
-    for y in (49,55): P(g,32,y,'u')
-    R(g,32,62,33,62,'G'); R(g,32,63,33,63,'g')
+    for (x,y,c) in [(32,41,'V'),(32,42,'V'),(33,40,'u'),(34,40,'V'),(35,41,'V'),(35,42,'v')]: P(g,x,y-e,c)
+    R(g,32,46-e,32,61-e,'V'); R(g,33,46-e,33,61-e,'v')
+    for y in (49,55): P(g,32,y-e,'u')
+    R(g,32,62-e,33,62-e,'G'); R(g,32,63-e,33,63-e,'g')
     # gloved hand gripping
-    R(g,30,43,33,44,'D'); R(g,29,44,29,44,'D'); R(g,30,45,33,45,'d'); P(g,30,43,'e'); P(g,31,43,'e')
-    P(g,32,44,'d')
+    R(g,30,43-e,33,44-e,'D'); R(g,29,44-e,29,44-e,'D'); R(g,30,45-e,33,45-e,'d'); P(g,30,43-e,'e'); P(g,31,43-e,'e')
+    P(g,32,44-e,'d')
 
 def head(g):
     # low deerstalker
@@ -231,10 +250,78 @@ def pose_parado():
         'ciclo': [0] * 12 + [1] * 12,
     }
 
+def _deslocar(g, dy):
+    """Copia da grade deslocada dy px para baixo."""
+    n = blank()
+    for y in range(H):
+        if 0 <= y - dy < H: n[y] = list(g[y - dy])
+    return n
+
+def _sobrepor(base, topo):
+    for y in range(H):
+        for x in range(W):
+            if topo[y][x] != '.': base[y][x] = topo[y][x]
+    return base
+
+def pose_andando():
+    """Caminhada de frente (entra na cena pelo lado), 4 quadros a 12 fps.
+    0 e 2 = contato (tronco desce 1 px); 1 = pé esquerdo no ar e bengala erguida;
+    3 = pé direito no ar. O braço solto balança 1 px."""
+    passos = [  # (desce tronco, ergue pé esq, ergue pé dir, balanço braço, ergue bengala)
+        (1, 0, 0, 0, 0),
+        (0, 2, 0, -1, 2),
+        (1, 0, 0, 0, 0),
+        (0, 0, 2, 1, 0),
+    ]
+    quadros, rosto = [], []
+    for desce, pe_e, pe_d, braco, bengala in passos:
+        cima = blank(); tronco(cima); braco_esq_pendurado(cima, braco); braco_dir_bengala(cima, bengala); head(cima)
+        g = blank(); pernas(g, pe_e, pe_d)
+        _sobrepor(g, _deslocar(cima, desce))
+        quadros.append(contorno(g)); rosto.append([0, desce])
+    return {'quadros': quadros, 'deslocamento_rosto': rosto, 'ciclo': [0, 0, 1, 1, 2, 2, 3, 3]}
+
+# Braço esquerdo (lado esquerdo da tela) gesticulando. O antebraço sai por baixo da capa.
+def braco_apontando(g):
+    """Braço estendido na horizontal, indicador apontando para a esquerda."""
+    R(g,4,33,9,35,'C'); R(g,4,33,8,33,'k'); R(g,4,35,9,35,'c')
+    R(g,3,33,3,35,'Y'); P(g,3,35,'y')
+    R(g,1,34,2,35,'D'); P(g,0,34,'D'); P(g,2,33,'e'); R(g,1,35,2,35,'d')
+
+def braco_erguido(g):
+    """Braço erguido na diagonal, indicador para cima (mostrando o alto do quadro)."""
+    for i in range(5):
+        R(g,6-i,31-i,8-i,33-i,'C')
+        P(g,6-i,31-i,'k'); P(g,8-i,33-i,'c')
+    R(g,1,26,3,26,'Y'); P(g,3,26,'y')
+    R(g,1,24,3,25,'D'); P(g,1,23,'D'); P(g,1,22,'D'); P(g,1,24,'e'); R(g,3,24,3,25,'d')
+
+def braco_mao_aberta(g):
+    """Antebraço para a frente, palma aberta para cima: gesto de explicar."""
+    R(g,6,37,10,39,'C'); R(g,6,37,10,37,'k'); R(g,6,39,10,39,'c')
+    R(g,5,37,5,39,'Y'); P(g,5,39,'y')
+    R(g,2,38,4,39,'D'); P(g,1,37,'D'); P(g,2,37,'e'); P(g,4,37,'D'); R(g,2,39,4,39,'d')
+
+def pose_explicando():
+    """Apoiado na bengala, gesticulando com o braço livre.
+    Quadros: 0 mão aberta, 1 apontando, 2 erguido; tronco parado."""
+    quadros = []
+    for braco in (braco_mao_aberta, braco_apontando, braco_erguido):
+        g = blank(); pernas(g); tronco(g); braco_dir_bengala(g); braco(g); head(g)
+        quadros.append(contorno(g))
+    return {
+        'quadros': quadros,
+        'deslocamento_rosto': [[0, 0]] * 3,
+        # ~3 s de gesto a 12 fps: abre a mão, aponta, ergue, aponta, abre
+        'ciclo': [0] * 8 + [1] * 8 + [2] * 8 + [1] * 6 + [0] * 6,
+    }
+
 # Para criar uma pose nova: escreva pose_<nome>() devolvendo o mesmo formato
 # e registre aqui. O rosto continua vindo das camadas de rosto.
 POSES = {
     'parado': pose_parado,
+    'andando': pose_andando,
+    'explicando': pose_explicando,
 }
 
 # ---------------------------------------------------------------- exportação

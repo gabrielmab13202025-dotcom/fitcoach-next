@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "historyId": "b1f1b8a0-6df8-4823-a5f8-a73a220df2cc",
+  "currentRevision": "5a50fd82-fe80-4b30-854f-a8d1b3007137",
+  "pendingChanges": false,
+  "files": {
+    "CLAUDE.md": {
+      "hash": "c03ab718379e6417ae0b7ccd212e1b5fa2812a7acf6ae82c1159e7c41af91d17",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/c0/c03ab718379e6417ae0b7ccd212e1b5fa2812a7acf6ae82c1159e7c41af91d17"
+    },
+    "README.md": {
+      "hash": "c7ced860c3cc54e6b313cb8aa174386fa08f3263e53063c0ab276fbe71073576",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/c7/c7ced860c3cc54e6b313cb8aa174386fa08f3263e53063c0ab276fbe71073576"
+    },
+    "assets/falas/exemplo.js": {
+      "hash": "e50a7e3d445d663fb261fd775b0b360434b4d4bdf720ee6624d8c30d14dbb748",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/e5/e50a7e3d445d663fb261fd775b0b360434b4d4bdf720ee6624d8c30d14dbb748"
+    },
+    "assets/mascote.js": {
+      "hash": "cd53e3c33e746ceacf0b0a67406867cf5927b090e79f540b153dbf948853f95a",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/cd/cd53e3c33e746ceacf0b0a67406867cf5927b090e79f540b153dbf948853f95a"
+    },
+    "assets/sprites/corpo_andando.png": {
+      "hash": "8edc8569be604d9e74cbf1c07ccf0418f52cbef15081840297de6b6ca30b235a",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/8e/8edc8569be604d9e74cbf1c07ccf0418f52cbef15081840297de6b6ca30b235a"
+    },
+    "assets/sprites/corpo_explicando.png": {
+      "hash": "d775e19a6f01102fb8fa0d74ceba501da5fd82b2b16ada263824143fa02bcdd8",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/d7/d775e19a6f01102fb8fa0d74ceba501da5fd82b2b16ada263824143fa02bcdd8"
+    },
+    "assets/sprites/corpo_parado.png": {
+      "hash": "997b86058dcecee87e0192e3da9880e98b592de12b68e38a9bab0958e7e5ad1d",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/99/997b86058dcecee87e0192e3da9880e98b592de12b68e38a9bab0958e7e5ad1d"
+    },
+    "assets/sprites/previas/confiante.png": {
+      "hash": "e668dfd12919c338cfc48807aa57f1e645af7986f713804e197dd43fd8a4264d",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/e6/e668dfd12919c338cfc48807aa57f1e645af7986f713804e197dd43fd8a4264d"
+    },
+    "assets/sprites/previas/desconfiado.png": {
+      "hash": "0ef1f901fce95426e7d2f923b82a716b5022ca697b7438df95e85e58d85d162a",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/0e/0ef1f901fce95426e7d2f923b82a716b5022ca697b7438df95e85e58d85d162a"
+    },
+    "assets/sprites/previas/irritado.png": {
+      "hash": "7dfa28c9145d5aec6cdf213ec594b479fd9a91d6814edef68686914c51b74331",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/7d/7dfa28c9145d5aec6cdf213ec594b479fd9a91d6814edef68686914c51b74331"
+    },
+    "assets/sprites/previas/neutro.png": {
+      "hash": "bb01d388d96a00089549ef0adcbbee59e0446091500f671bc5a1c6b5e4dc1c06",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/bb/bb01d388d96a00089549ef0adcbbee59e0446091500f671bc5a1c6b5e4dc1c06"
+    },
+    "assets/sprites/previas/pensativo.png": {
+      "hash": "aeb5b0de0c47b3463e47862adef566dd0d8badd8aac8f0985d82db64cb11432e",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/ae/aeb5b0de0c47b3463e47862adef566dd0d8badd8aac8f0985d82db64cb11432e"
+    },
+    "assets/sprites/previas/surpreso.png": {
+      "hash": "bd22d4b1243ed4f3266e8f4d1c337c70c580bed3d5b0a7a0756b79f107580b79",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/bd/bd22d4b1243ed4f3266e8f4d1c337c70c580bed3d5b0a7a0756b79f107580b79"
+    },
+    "assets/sprites/rig.js": {
+      "hash": "fbf180bfcc50ba094d25d32e0f5821a5881c7a7f6b690cf35de6dade2c1d21ff",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/fb/fbf180bfcc50ba094d25d32e0f5821a5881c7a7f6b690cf35de6dade2c1d21ff"
+    },
+    "assets/sprites/rig.json": {
+      "hash": "826424a3bedb8bf503b2d29bd33410cc4b9a97b0ec78b8668c31b8e84e9aeb08",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/82/826424a3bedb8bf503b2d29bd33410cc4b9a97b0ec78b8668c31b8e84e9aeb08"
+    },
+    "assets/sprites/rosto_boca.png": {
+      "hash": "861f1b28b1938dabbda4149cdb6eaf39f878ed3756fbf46c6684dd69734e818d",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/86/861f1b28b1938dabbda4149cdb6eaf39f878ed3756fbf46c6684dd69734e818d"
+    },
+    "assets/sprites/rosto_olhos.png": {
+      "hash": "58e277c19ffbcc8f6e06ec7a4478e2fb4477aa07791732743ede95175096bcef",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/58/58e277c19ffbcc8f6e06ec7a4478e2fb4477aa07791732743ede95175096bcef"
+    },
+    "assets/sprites/rosto_sobrancelhas.png": {
+      "hash": "08f290f9f29ed898cbeb8d1a7ff2ad0ab3d4caa8c2b13d926f1aad58ee70f4e2",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/08/08f290f9f29ed898cbeb8d1a7ff2ad0ab3d4caa8c2b13d926f1aad58ee70f4e2"
+    },
+    "assets/vendor/gsap.min.js": {
+      "hash": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/c1/c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280"
+    },
+    "ferramentas/rhubarb_para_js.py": {
+      "hash": "c5e5d5ef1ff107e58821b65819181430ce2c71227bcaa69511dd8b49e30b31d4",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/c5/c5e5d5ef1ff107e58821b65819181430ce2c71227bcaa69511dd8b49e30b31d4"
+    },
+    "index.html": {
+      "hash": "88615870e9d7862d4a3d2b6339c683d8997eb20cba334094d70352082fdfeeae",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/88/88615870e9d7862d4a3d2b6339c683d8997eb20cba334094d70352082fdfeeae"
+    },
+    "personagem/__pycache__/rig.cpython-313.pyc": {
+      "hash": "1260613175629eff29ffc4965de74da92426b9efb172914f4f99e5ad5a3192cc",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/12/1260613175629eff29ffc4965de74da92426b9efb172914f4f99e5ad5a3192cc"
+    },
+    "personagem/rig.py": {
+      "hash": "7acf6677e6e4ace7d571c197c0f2ac65e734f2a739e2edb6dacfdda86f621096",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/7a/7acf6677e6e4ace7d571c197c0f2ac65e734f2a739e2edb6dacfdda86f621096"
+    },
+    "videos/quadro-verde/index.html": {
+      "hash": "0cb8d2c12a11261d2eae37cc1960d537ba081ec74dc2f9b9f58b9a4e986f8030",
+      "content": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/0c/0cb8d2c12a11261d2eae37cc1960d537ba081ec74dc2f9b9f58b9a4e986f8030"
+    }
+  },
+  "revisions": {
+    "5a50fd82-fe80-4b30-854f-a8d1b3007137": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1794222353919,
+      "endedAt": 1794222353920,
+      "files": {
+        "videos/quadro-verde/index.html": {
+          "before": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/e2/e2d2561ad9eef4c112208ba786344129ac33715d62fed5e198252775146f422e",
+          "after": "/root/.cache/hyperframes/history/b1f1b8a0-6df8-4823-a5f8-a73a220df2cc/blobs/0c/0cb8d2c12a11261d2eae37cc1960d537ba081ec74dc2f9b9f58b9a4e986f8030"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "d5de34b9-3a5c-427c-90b9-25dd31cbf200",
+      "completedAt": 1794222367894,
+      "output": "/home/user/fitcoach-next/mascote-detetive/videos/quadro-verde/quadro-verde.mp4",
+      "status": "completed",
+      "revision": "5a50fd82-fe80-4b30-854f-a8d1b3007137"
+    },
+    "retainedRevisions": [
+      "5a50fd82-fe80-4b30-854f-a8d1b3007137"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
